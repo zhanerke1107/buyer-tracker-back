@@ -55,6 +55,9 @@ def load_demo(db: Session, user: User) -> None:
         ("BT-1045", "C-05", "Казахстан", "Алматы", "Караганда", 3, 2, 1, "Демо-шоурум · Алматы", "—"),
         ("BT-1046", "C-01", "Китай", "Гуанчжоу", "Алматы", 2, 14, 1, "Демо-поставщик · рынок Байюнь", "WeChat: demo_gz"),
         ("BT-1047", "C-03", "Турция", "Стамбул", "Алматы", 1, 18, 0, "Демо-поставщик · Лалели", "WhatsApp: demo_tr"),
+        ("BT-1048", "C-05", "Великобритания", "Лондон", "Алматы", 7, 5, 1, "Демо-бутик Givenchy · Лондон", "WhatsApp: demo_uk"),
+        ("BT-1049", "C-03", "Испания", "Барселона", "Алматы", 2, 12, 1, "Демо-магазин Arena · Барселона", "WhatsApp: demo_es"),
+        ("BT-1050", "C-02", "ОАЭ", "Дубай", "Астана", 5, 2, 1, "Демо-магазин Apple · Dubai Mall", "WhatsApp: demo_ae"),
     ]:
         orders[code] = Order(user_id=user.id, code=code, client=clients[c], origin_country=co, origin_city=oc, dest_city=dc,
                              created_at=t(cr), eta=f(eta), base_stage=base, supplier=sup, supplier_contact=cont,
@@ -71,6 +74,8 @@ def load_demo(db: Session, user: User) -> None:
         ("SH-306", "cargo", "DEMO-IST-2204", "Стамбул", "Шымкент", 4, -2, [E(1, "Стамбул", t(13)), E(2, "Стамбул", t(12)), E(3, "Стамбул", t(11)), E(4, "Баку", t(7))]),
         ("SH-307", "kazpost", "DEMO-KZ-88410", "Алматы", "Караганда", 6, 2, [E(1, "Алматы", t(2)), E(2, "Алматы", t(1)), E(6, "Алматы", t(0, 8))]),
         ("SH-308", "cargo", "", "Гуанчжоу", "Алматы", 1, 14, [E(1, "Гуанчжоу", t(1), "Посылка формируется на складе")]),
+        ("SH-309", "dhl", "DEMO-1Z-90231", "Лондон", "Алматы", 4, 5, [E(1, "Лондон", t(6)), E(2, "Лондон", t(5)), E(3, "Лондон", t(4)), E(4, "Стамбул", t(1, 14), "Транзит через хаб в Стамбуле")]),
+        ("SH-310", "dhl", "DEMO-1Z-90544", "Дубай", "Астана", 5, 2, [E(1, "Дубай", t(4)), E(2, "Дубай", t(3)), E(3, "Дубай", t(2)), E(5, "Алматы", t(0, 9), "Таможенное оформление")]),
     ]:
         ships[code] = Shipment(user_id=user.id, code=code, carrier=carrier, track=track, origin_city=o, dest_city=d,
                                route=build_route(o, d), stage=stage, eta=f(eta), delayed=False, created_at=ev[0].at, events=ev)
@@ -88,6 +93,12 @@ def load_demo(db: Session, user: User) -> None:
         ("IT-0108", "BT-1046", "C-01", "Платье льняное", 2, 9800, None, None),
         ("IT-0109", "BT-1046", "C-01", "Ремень кожаный", 1, 6500, None, None),
         ("IT-0110", "BT-1047", "C-03", "Сумка кожаная, коньячная", 1, 42000, None, None),
+        ("IT-0111", "BT-1048", "C-05", "Сапоги Givenchy, чёрные кожаные", 1, 650000, None, "SH-309"),
+        ("IT-0112", "BT-1049", "C-03", "Купальник Arena для плавания", 1, 35000, None, None),
+        ("IT-0113", "BT-1049", "C-03", "Очки для плавания Arena", 2, 12000, None, None),
+        ("IT-0114", "BT-1050", "C-02", "Apple iPhone 16 Pro, 256 ГБ", 1, 620000, None, "SH-310"),
+        ("IT-0115", "BT-1050", "C-02", "Apple MacBook Air 13 M3", 1, 560000, None, "SH-310"),
+        ("IT-0116", "BT-1050", "C-02", "Apple AirPods Pro 2", 1, 120000, None, "SH-310"),
     ]:
         db.add(Item(user_id=user.id, code=code, order_id=orders[o].id, client_id=clients[c].id, name=name, qty=qty,
                     price=price, photo=photo, shipment_id=ships[sh].id if sh else None))
