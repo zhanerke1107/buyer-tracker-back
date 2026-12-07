@@ -1,6 +1,8 @@
 import os
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -43,3 +45,10 @@ for r in (auth, data, orders, shipments, track):
 @app.get("/api/health", tags=["meta"])
 def health():
     return {"status": "ok"}
+
+
+# Built frontend (Buyer-Track-front `npm run build` → static/). Served on the same origin as the API,
+# so one server / one link runs the whole platform.
+STATIC_DIR = Path(os.getenv("STATIC_DIR", Path(__file__).resolve().parent.parent / "static"))
+if (STATIC_DIR / "index.html").exists():
+    app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="front")
